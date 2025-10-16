@@ -1,0 +1,15 @@
+SCREENSHOT BOOKMARKLET (Optional Helper — Do NOT include in submission if they want only HTML screenshots)
+
+All-English instructions:
+
+1) Copy the entire line below.
+2) In your browser, create a new bookmark. Set the URL of the bookmark to this copied line.
+3) Open any of the assignment HTML pages in your browser.
+4) Click the bookmarklet to download a PNG screenshot of the page.
+
+Bookmarklet:
+javascript:(async()=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';document.body.appendChild(s);s.onload=async()=>{const target=document.body;const canvas=await html2canvas(target,{useCORS:true,backgroundColor:null,scale:2});const a=document.createElement('a');a.download='screenshot.png';a.href=canvas.toDataURL('image/png');a.click();};})(); 
+
+Notes:
+• This does NOT modify the templates. It only runs in your browser when you click it.
+• If the reviewer forbids tools, use Chrome/Edge DevTools → Command Palette → "Capture full size screenshot".
